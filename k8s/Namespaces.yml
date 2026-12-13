@@ -1,0 +1,25 @@
+apiVersion: v1 
+kind: Namespace
+metadata:
+  name: tailors-prod
+  labels:
+    app: tailors
+    environment: prod
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tailors-dev
+  labels:
+    app: tailors
+    environment: dev
+
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tailors-stg
+  labels:
+    app: tailors
+    environment: stg

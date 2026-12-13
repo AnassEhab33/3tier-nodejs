@@ -1,0 +1,32 @@
+services:
+  mongo:
+    image: mongo:7
+    networks:
+      - app-network
+    volumes:
+      - mongo-vol:/data/db
+
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    networks:
+      - app-network
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/todos
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4000:4000"
+    networks:
+      - app-network
+    depends_on:
+      - backend
+
+networks:
+  app-network:
+volumes:
+  mongo-vol:

@@ -1,13 +1,14 @@
 const express = require("express");
 const cors = require('cors');
 const mongoose = require("mongoose");
-const port = 3001;
+const port = process.env.PORT || 3001;
+const mongoUri = process.env.MONGO_URI || "mongodb://mongo:27017/todos";
 const routes = require("./routes");
 
 main().catch((err) => console.log(err));
 
 async function main() {
-  await mongoose.connect("mongodb://mongo:27017/todos", {
+  await mongoose.connect(mongoUri, {
     useUnifiedTopology: true,
     useNewUrlParser: true,
   });

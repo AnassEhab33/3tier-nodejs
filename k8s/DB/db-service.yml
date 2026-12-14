@@ -11,5 +11,5 @@ spec:
   ports:
     - name: mongodb
       port: 27017
-      targetPort: mongodb
+      targetPort: mongo
       protocol: TCP

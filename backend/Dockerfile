@@ -8,6 +8,10 @@ RUN npm ci
 
 COPY . .
 
-EXPOSE 3001
-CMD ["npm", "start"]
+RUN adduser --disabled-password appuser
 
+USER appuser
+
+EXPOSE 3001
+
+CMD ["npm", "start"]

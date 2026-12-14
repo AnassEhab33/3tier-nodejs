@@ -3,12 +3,11 @@ kind: Service
 metadata: 
   name: mongodb-headless
   namespace: tailors-prod
-  labels:
-    app: mongodb
+
 spec:
   clusterIP: None
   selector: 
-    app: mongodb
+    app: mongo
   ports:
     - name: mongodb
       port: 27017

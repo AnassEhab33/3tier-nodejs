@@ -3,7 +3,8 @@ kind: ConfigMap
 metadata:
   name: tailors-config
   namespace: tailors-prod
-  environment: prod
+  labels:
+    environment: prod
 data:
   PORT: "3001"
-  MONGO_URI: "mongodb://mongodb-0.mongodb-headless.tailors-prod.svc.cluster.local:27017/todos"
+  MONGO_URI: "mongodb://mongodb-headless.tailors-prod.svc.cluster.local:27017/todos"

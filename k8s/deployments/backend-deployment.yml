@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: 
+  name: backend-deployment
+  namespace: tailors-prod
+  labels: 
+    app: backend
+    environment: prod
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: backend
+      environment: prod
+  template:
+    metadata:
+      labels:
+        app: backend
+        environment: prod
+    spec:
+      containers:
+        - name: backend
+          image: backend:1
+          ports:
+            - containerPort: 3001
+
+          envFrom:
+            - configMapRef:
+                name: tailors-config
+
+# another way if i want to use certain envs in the configmap
+#    env:
+#      - name: PORT
+#        valueFrom:
+#          configMapKeyRef:
+#            name: backend-config
+#            key: PORT
+#      - name: MONGO_URI
+#        valueFrom:
+#          configMapKeyRef:
+#            name: backend-config
+#            key: MONGO_URI
+
+          resources: 
+            requests:
+              cpu: "250m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "256Mi"
+              
+          startupProbe:
+            httpGet:
+              path: /api
+              port: 3001
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 12
+
+          livenessProbe:
+            httpGet:
+              path: /api
+              port: 3001
+            periodSeconds: 10
+            initialDelaySeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          readinessProbe:
+            httpGet:
+              path: /api
+              port: 3001
+            initialDelaySeconds: 10
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3

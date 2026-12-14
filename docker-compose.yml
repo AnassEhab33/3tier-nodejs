@@ -1,6 +1,7 @@
 services:
   mongo:
-    image: mongo:7
+    image: mongo:8
+    pull_policy: never
     networks:
       - app-network
     volumes:
@@ -14,6 +15,7 @@ services:
       - app-network
     environment:
       - MONGO_URI=mongodb://mongo:27017/todos
+      - PORT=3001
     depends_on:
       - mongo
 

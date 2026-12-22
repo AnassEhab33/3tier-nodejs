@@ -20,7 +20,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: frontend:1
+          image: frontend:2
           ports:
             - containerPort: 4000
           resources: 

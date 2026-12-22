@@ -1,8 +1,22 @@
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { render, screen, waitFor } from "@testing-library/react";
+import axios from "axios";
+import App from "./App";
 
-test('renders learn react link', () => {
+jest.mock("axios");
+
+afterEach(() => {
+  jest.clearAllMocks();
+});
+
+test("renders Todos heading and Add Todo button", async () => {
+  axios.get.mockResolvedValueOnce({ data: [] });
+
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+
+  expect(screen.getByRole("heading", { name: /todos/i })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: /add todo/i })).toBeInTheDocument();
+
+  await waitFor(() => {
+    expect(axios.get).toHaveBeenCalledTimes(1);
+  });
 });

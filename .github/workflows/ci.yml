@@ -113,7 +113,9 @@ jobs:
         run: python -m pip install pipx
 
       - name: Install Semgrep
-        run: pipx install semgrep==1.190.0
+        run: |
+          python3 -m pip install --user semgrep==1.190.0
+          echo "$HOME/.local/bin" >> $GITHUB_PATH
 
       - name: Run Semgrep
         run: |

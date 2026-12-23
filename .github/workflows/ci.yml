@@ -109,3 +109,4 @@ jobs:
           semgrep scan \
             --config p/default \
             --config p/owasp-top-ten \
+            .

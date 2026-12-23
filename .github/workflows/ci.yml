@@ -142,3 +142,46 @@ jobs:
         with:
           sarif_file: semgrep.sarif
           category: semgrep
+
+  dependency-scan:
+    name: Dependency Vulnerability Scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [frontend, backend]
+
+      
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: |
+            frontend/package-lock.json
+            backend/package-lock.json
+
+      - name: Install Dependencies
+        working-directory: ${{ matrix.directory }}
+        run: npm ci
+
+      - name: Run npm Audit
+        working-directory: ${{ matrix.directory }}
+        
+        run: npm audit --json > npm-audit-report.json || true
+        # || true for preventing from failing if vulnerabilities existed
+
+      - name: Upload npm Audit Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: npm-audit-${{ matrix.directory }}
+          path: ${{ matrix.directory }}/npm-audit-report.json
+          if-no-files-found: warn
+          retention-days: 30

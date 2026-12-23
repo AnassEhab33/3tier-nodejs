@@ -228,6 +228,9 @@ jobs:
   docker-build:
     name: Docker Build - ${{ matrix.directory }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     timeout-minutes: 20
 
     strategy:
@@ -253,3 +256,29 @@ jobs:
 
       - name: Verfiy Docker Image
         run: docker image ls tailors-${{ matrix.directory }}
+
+      - name: Run Trivy Image Scan
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: tailors-${{ matrix.directory }}:latest
+          format: sarif
+          output: trivy-image-results.sarif
+          severity: CRITICAL,HIGH
+          exit-code: '0'
+
+      - name: Upload Trivy Image Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trivy-image-report-${{ matrix.directory }}
+          path: trivy-image-results.sarif
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload Trivy Image SARIF to Github Code Scanning
+        if: always() && hashFiles('trivy-image-results.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: trivy-image-results.sarif
+          category: trivy-image-${{ matrix.directory }}
+          

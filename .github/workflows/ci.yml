@@ -97,13 +97,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
+    container:
+      image: semgrep/semgrep
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Run Semgrep
-        uses: semgrep/semgrep-action@v1
-        with:
-          config: |
-            p/default
-            p/owasp-top-ten
+        run: |
+          semgrep scan \
+            --config p/default \
+            --config p/owasp-top-ten \

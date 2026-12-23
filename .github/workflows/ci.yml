@@ -75,3 +75,19 @@ jobs:
 
       - name: Run Tests
         run: npm test -- --ci
+
+  gitleakes-scan:
+    name: Gitleaks Secrets Scanning
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Gitleaks
+        uses: gitleakes/gitleakes-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -224,3 +224,32 @@ jobs:
         with:
           sarif_file: trivy-results.sarif
           category: trivy-Filesystem
+
+  docker-build:
+    name: Docker Build - ${{ matrix.directory }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    strategy:
+      fail-fast: false
+      matrix:
+        directory: [frontend, backend]
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./${{ matrix.directory }}
+          file: ./${{ matrix.directory }}/Dockerfile
+          push: false
+          load: true
+          tags: tailors-${{ matrix.directory }}:latest
+
+      - name: Verfiy Docker Image
+        run: docker image ls tailors-${{ matrix.directory }}

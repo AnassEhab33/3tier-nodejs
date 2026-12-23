@@ -95,6 +95,9 @@ jobs:
   semgrep-scan:
     name: Semgrep SAST Scanning
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write
     timeout-minutes: 10
 
 
@@ -120,4 +123,22 @@ jobs:
           semgrep scan \
             --config p/default \
             --config p/owasp-top-ten \
+            --sarif \
+            --output semgrep.sarif \
             .
+
+      - name: Upload Semgrep Report as Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: semgrep-security-report
+          path: semgrep.sarif
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Upload SARIF to GitHub Code Scanning
+        if: always() && hashFiles('semgrep.sarif') != ''
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: semgrep.sarif
+          category: semgrep

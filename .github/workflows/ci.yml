@@ -95,7 +95,7 @@ jobs:
   semgrep-scan:
     name: Semgrep SAST Scanning
     runs-on: ubuntu-latest
-    timeout: 10
+    timeout-minutes: 10
 
     steps:
       - name: Checkout Repository

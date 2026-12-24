@@ -225,8 +225,8 @@ jobs:
           sarif_file: trivy-results.sarif
           category: trivy-Filesystem
 
-  docker-build:
-    name: Docker Build - ${{ matrix.directory }}
+  build-scan-generate-sbom-push:
+    name: Building - Scanning - SBOM - Pushing (${{ matrix.directory }})
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -282,6 +282,23 @@ jobs:
           sarif_file: trivy-image-results.sarif
           category: trivy-image-${{ matrix.directory }}
           
+      - name: Generate SBOM
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: ${{ vars.DOCKERHUB_USERNAME }}/tailors-${{ matrix.directory }}:latest
+          format: cyclonedx
+          output: sbom-${{ matrix.directory }}.json
+          scan-type: image
+
+      - name: Upload SBOM Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-${{ matrix.directory }}
+          path: sbom-${{ matrix.directory }}.json
+          if-no-files-found: warn
+          retention-days: 30
+
       - name: Login to Docker Hub
         uses: docker/login-action@v4
         with:

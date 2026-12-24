@@ -255,12 +255,12 @@ jobs:
           tags: ${{ vars.DOCKERHUB_USERNAME }}/tailors-${{ matrix.directory }}:latest
 
       - name: Verfiy Docker Image
-        run: docker image ls tailors-${{ matrix.directory }}
+        run: docker image ls ${{ vars.DOCKERHUB_USERNAME }}/tailors-${{ matrix.directory }}
 
       - name: Run Trivy Image Scan
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          image-ref: tailors-${{ matrix.directory }}:latest
+          image-ref: ${{ vars.DOCKERHUB_USERNAME }}/tailors-${{ matrix.directory }}:latest
           format: sarif
           output: trivy-image-results.sarif
           severity: CRITICAL,HIGH

@@ -1,0 +1,10 @@
+runner-test:
+  name: Test the Self-Hosted Runner
+  runs-on: self-hosted
+
+  steps:
+    - name: Check Runner
+      run: |
+        echo "Hello This is My Local Runner"
+        hostname
+        kubectl get nodes

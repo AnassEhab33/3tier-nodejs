@@ -1,10 +1,21 @@
-runner-test:
-  name: Test the Self-Hosted Runner
-  runs-on: self-hosted
+name: Testing Self Hosted Runner
 
-  steps:
-    - name: Check Runner
-      run: |
-        echo "Hello This is My Local Runner"
-        hostname
-        kubectl get nodes
+on:
+  workflow_dispatch:
+
+jobs:
+  runner-test:
+    name: Test the Self-Hosted Runner
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check Runner
+        run: |
+          echo "Hello This is My Local Runner"
+          echo "This is My host Name:"
+          hostname
+          echo "This is my K8s Nodes:"
+          kubectl get nodes

@@ -1,0 +1,35 @@
+name: CD Pipeline
+
+on:
+  workflow_run:
+    workflows: ["CI Pipeline"]
+    types:
+      - completed
+    branches:
+      - main
+
+  jobs:
+    Deployment:
+      - name: Deploying to Local Kubernetes
+        runs-on: self-hosted
+
+        if: >
+          github.event.workflow_run.conclusion == 'success'
+
+        steps:
+          - name: Checkout Repository
+            uses: actions@checkout@v4
+            with:
+              ref: ${{ github.event.workflow_run.head_sha }}
+
+          - name: Verfiy Kubernetes Cluster Connection
+            run: |
+              echo "Current Context:"
+              kubectl config current-context
+              echo "Kubernetes Nodes:"
+              kubectl get nodes
+              echo "Kubernetes Namespaces:"
+              kubectl get namespaces
+
+
+

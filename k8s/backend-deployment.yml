@@ -24,9 +24,17 @@ spec:
           ports:
             - containerPort: 3001
 
-          envFrom:
-            - configMapRef:
-                name: tailors-config
+          env:
+            - name: PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: tailors-config
+                  key: PORT
+            - name: DATABASE_URI
+              valueFrom:
+                secretKeyRef:
+                  name: tailors-secrets
+                  key: MONGO_URI
 
 # another way if i want to use certain envs in the configmap
 #    env:

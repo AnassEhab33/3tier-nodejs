@@ -14,7 +14,7 @@
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.17.1",
-    "mongoose": "^5.9.18",
+    "mongoose": "^9.13.6",
     "serve": "^14.2.8"
   },
   "devDependencies": {

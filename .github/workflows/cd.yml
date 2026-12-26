@@ -8,28 +8,28 @@ on:
     branches:
       - main
 
-  jobs:
-    Deployment:
-      - name: Deploying to Local Kubernetes
-        runs-on: self-hosted
+jobs:
+  Deployment:
+    - name: Deploying to Local Kubernetes
+      runs-on: self-hosted
 
-        if: >
-          github.event.workflow_run.conclusion == 'success'
+      if: >
+        github.event.workflow_run.conclusion == 'success'
 
-        steps:
-          - name: Checkout Repository
-            uses: actions@checkout@v4
-            with:
-              ref: ${{ github.event.workflow_run.head_sha }}
+      steps:
+        - name: Checkout Repository
+          uses: actions@checkout@v4
+          with:
+            ref: ${{ github.event.workflow_run.head_sha }}
 
-          - name: Verfiy Kubernetes Cluster Connection
-            run: |
-              echo "Current Context:"
-              kubectl config current-context
-              echo "Kubernetes Nodes:"
-              kubectl get nodes
-              echo "Kubernetes Namespaces:"
-              kubectl get namespaces
+        - name: Verfiy Kubernetes Cluster Connection
+          run: |
+            echo "Current Context:"
+            kubectl config current-context
+            echo "Kubernetes Nodes:"
+            kubectl get nodes
+            echo "Kubernetes Namespaces:"
+            kubectl get namespaces
 
 
 

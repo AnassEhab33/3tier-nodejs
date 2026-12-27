@@ -30,24 +30,11 @@ spec:
                 configMapKeyRef:
                   name: tailors-config
                   key: PORT
-            - name: DATABASE_URI
+            - name: MONGO_URI
               valueFrom:
                 secretKeyRef:
                   name: tailors-secrets
                   key: MONGO_URI
-
-# another way if i want to use certain envs in the configmap
-#    env:
-#      - name: PORT
-#        valueFrom:
-#          configMapKeyRef:
-#            name: backend-config
-#            key: PORT
-#      - name: MONGO_URI
-#        valueFrom:
-#          configMapKeyRef:
-#            name: backend-config
-#            key: MONGO_URI
 
           resources: 
             requests:

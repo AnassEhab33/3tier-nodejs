@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require('cors');
 const mongoose = require("mongoose");
 const port = process.env.PORT || 3001;
-const mongoUri = process.env.MONGO_URI || "mongodb://mongo:27017/todos";
+const mongoUri = process.env.MONGO_URI;
 const routes = require("./routes");
 
 main().catch((err) => console.log(err));

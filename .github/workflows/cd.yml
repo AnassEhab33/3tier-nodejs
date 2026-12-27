@@ -30,5 +30,38 @@ jobs:
           echo "Kubernetes Namespaces:"
           kubectl get namespaces
 
+      - name: Applying Kubernetes Mainfests
+        env:
+          SHA: ${{ github.event.workflow_run.head_sha }}
+          DOCKERHUB_USERNAME: ${{ vars.DOCKERHUB_USERNAME }}
+        run: |
+          sed -i "s|image: backend:1|image: $DOCKERHUB_USERNAME/tailors-backend:$SHA|" k8s/backend-deployment.yml \
+          && echo "latest backend image is updated for Deployment" || { echo "Failed to update backend image"; exit 1; }
+          sed -i "s|image: frontend:2|image: $DOCKERHUB_USERNAME/tailors-frontend:$SHA|" k8s/frontend-deployment.yml \
+          && echo "latest frontend image is updated for Deployment" || { echo "Failed to update frontend image"; exit 1; }
+          kubectl apply -f k8s/Namespaces.yml \
+          && echo "Namespace applied successfully" || { echo "Failed to apply Namespace"; exit 1; }
+
+          kubectl apply -f k8s/ConfigMaps.yml \
+          && echo "ConfigMaps applied successfully" || { echo "Failed to apply ConfigMaps"; exit 1; }
+
+          kubectl apply -f /home/anass-ehab/Desktop/3tier-nodejs/k8s/Secrets.yml \
+          && echo "Secrets applied successfully" || { echo "Failed to apply Secrets"; exit 1; }
+
+          kubectl apply -f k8s/backend-deployment.yml \
+          && echo "Backend Deployment applied successfully" || { echo "Failed to apply Backend Deployment"; exit 1; }
+
+          kubectl apply -f k8s/backend-service.yml \
+          && echo "Backend Service applied successfully" || { echo "Failed to apply Backend Service"; exit 1; }
+
+          kubectl apply -f k8s/frontend-deployment.yml \
+          && echo "Frontend Deployment applied successfully" || { echo "Failed to apply Frontend Deployment"; exit 1; }
+
+          kubectl apply -f k8s/frontend-service.yml \
+          && echo "Frontend Service applied successfully" || { echo "Failed to apply Frontend Service"; exit 1; }
+
+          kubectl apply -f k8s/tailors-ingress.yml \
+          && echo "Ingress applied successfully" || { echo "Failed to apply Ingress"; exit 1; }
+
 
 

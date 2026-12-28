@@ -18,11 +18,22 @@ spec:
         app: frontend
         environment: prod
     spec:
-      containers:
+      securityContext:         
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:  
         - name: frontend
           image: frontend:2
           ports:
             - containerPort: 4000
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           resources: 
             requests:
               cpu: "250m"

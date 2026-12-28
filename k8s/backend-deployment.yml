@@ -12,6 +12,13 @@ spec:
     matchLabels:
       app: backend
       environment: prod
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
   template:
     metadata:
       labels:
@@ -23,7 +30,10 @@ spec:
           image: backend:1
           ports:
             - containerPort: 3001
-
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           env:
             - name: PORT
               valueFrom:

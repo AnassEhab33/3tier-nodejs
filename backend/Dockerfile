@@ -4,13 +4,11 @@ WORKDIR /app
 
 COPY package*.json .
 
-RUN npm ci
+RUN npm ci --omit=dev
 
-COPY . .
+COPY --chown=node:node . .
 
-RUN adduser --disabled-password appuser
-
-USER appuser
+USER node
 
 EXPOSE 3001
 

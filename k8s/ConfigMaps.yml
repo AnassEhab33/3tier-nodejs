@@ -7,4 +7,3 @@ metadata:
     environment: prod
 data:
   PORT: "3001"
-  MONGO_URI: "mongodb://mongodb-headless.tailors-prod.svc.cluster.local:27017/todos"

@@ -16,6 +16,11 @@ jobs:
       github.event.workflow_run.conclusion == 'success'
 
     steps:
+      - name: Display Deployment Information
+        run: |
+          echo "Commit Message: ${{ github.event.workflow_run.head_commit.message }}"
+          echo "Commit SHA: ${{ github.event.workflow_run.head_sha }}"
+          echo "Triggered by: ${{ github.event.workflow_run.head_commit.author.name }}"
       - name: Checkout Repository
         uses: actions/checkout@v4
         with:
@@ -62,6 +67,14 @@ jobs:
 
           kubectl apply -f k8s/tailors-ingress.yml \
           && echo "Ingress applied successfully" || { echo "Failed to apply Ingress"; exit 1; }
+      
+      - name: Verify Kubernetes Deployment
+        run: |
+          kubectl rollout status deployment/backend-deployment -n tailors-prod --timeout=180s \
+          && echo "backend pods are ready" || { echo "backend pods are not ready"; exit 1; }
+          kubectl rollout status deployment/frontend-deployment -n tailors-prod --timeout=180s \
+          && echo "Frontend pods are ready" || { echo "Frontend pods are not ready"; exit 1; }
 
+          echo "Congrats, Kubernetes deployment verified successfully"
 
 

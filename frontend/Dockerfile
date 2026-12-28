@@ -14,10 +14,11 @@ RUN npm run build
 FROM node:22-alpine AS runner
 
 WORKDIR /app
-COPY --from=builder --chown=node:node /app/build ./build
-USER node
 
 RUN npm install --global serve@14.2.8
+
+COPY --from=builder --chown=node:node /app/build ./build
+USER node
 
 EXPOSE 4000
 

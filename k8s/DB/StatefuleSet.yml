@@ -15,14 +15,15 @@ spec:
     metadata:
       labels:
         app: mongo
-    securityContext:
-      runAsNonRoot: true
-      runAsUser: 999      # default mongodb user 
-      runAsGroup: 999
-      fsGroup: 999        
-      seccompProfile:
-        type: RuntimeDefault
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999      # default mongodb user 
+        runAsGroup: 999
+        fsGroup: 999        
+        seccompProfile:
+          type: RuntimeDefault
+          
       terminationGracePeriodSeconds: 60
       containers:
         - name: mongodb

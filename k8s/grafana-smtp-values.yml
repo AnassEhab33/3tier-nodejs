@@ -1,0 +1,12 @@
+grafana:
+  grafana.ini:
+    smtp:
+      enabled: true
+      host: smtp.gmail.com:587
+      from_address: anassehab54@gmail.com
+      from_name: Tailors Monitoring
+
+  smtp:
+    existingSecret: grafana-smtp
+    userKey: user
+    passwordKey: password

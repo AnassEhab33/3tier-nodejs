@@ -70,11 +70,43 @@ jobs:
       
       - name: Verify Kubernetes Deployment
         run: |
-          kubectl rollout status deployment/backend-deployment -n tailors-prod --timeout=180s \
-          && echo "backend pods are ready" || { echo "backend pods are not ready"; exit 1; }
-          kubectl rollout status deployment/frontend-deployment -n tailors-prod --timeout=180s \
-          && echo "Frontend pods are ready" || { echo "Frontend pods are not ready"; exit 1; }
+          if kubectl rollout status deployment/backend-deployment -n tailors-prod --timeout=180s; then
+                echo "Backend deployment successful"
 
-          echo "Congrats, Kubernetes deployment verified successfully"
+              else
+                echo "Backend deployment failed. Starting rollback..."
 
+                if kubectl rollout undo deployment/backend-deployment -n tailors-prod; then
+                  echo "Backend rollback initiated"
+
+                  kubectl rollout status deployment/backend-deployment -n tailors-prod --timeout=180s \
+                    && echo "Backend rollback completed successfully" \
+                    || { echo "Backend rollback failed"; exit 1; }
+                else
+                  echo "Failed to initiate backend rollback"
+                fi
+
+                exit 1
+              fi
+
+              if kubectl rollout status deployment/frontend-deployment -n tailors-prod --timeout=180s; then
+                echo "Frontend deployment successful"
+
+              else
+                echo "Frontend deployment failed. Starting rollback..."
+
+                if kubectl rollout undo deployment/frontend-deployment -n tailors-prod; then
+                  echo "Frontend rollback initiated"
+
+                  kubectl rollout status deployment/frontend-deployment -n tailors-prod --timeout=180s \
+                    && echo "Frontend rollback completed successfully" \
+                    || { echo "Frontend rollback failed"; exit 1; }
+                else
+                  echo "Failed to initiate frontend rollback"
+                fi
+
+                exit 1
+              fi
+
+              echo "Deployment verified successfully"
 

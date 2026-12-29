@@ -59,7 +59,7 @@ const Home = () => {
     <>
       <Card>
         <CardBody>
-          <CardTitle tag="h1">Todos Latest Release !</CardTitle>
+          <CardTitle tag="h1">Todos (Version: rollout undo plan)</CardTitle>
           <ListGroup>
             {todos.map((todo) => {
               return (
